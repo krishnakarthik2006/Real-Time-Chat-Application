@@ -209,7 +209,7 @@ A full-stack, feature-rich real-time chat application built with React 19, Node.
 ## Setup
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 20.19+
 - MongoDB running locally or a MongoDB Atlas URI
 - (Optional) Giphy API key — free at [developers.giphy.com](https://developers.giphy.com)
 
@@ -251,6 +251,12 @@ VITE_SERVER_URL=
 VITE_GOOGLE_CLIENT_ID=your-google-client-id  # optional
 VITE_GIPHY_API_KEY=your-giphy-api-key        # optional — enables GIF picker
 ```
+
+For separate production frontend and backend deployments, set `VITE_API_URL` to
+the backend URL ending in `/api`, `VITE_SERVER_URL` to the backend origin, and
+the backend's `CLIENT_URL` to the frontend origin (scheme and hostname must
+match exactly). The backend uses the hosting provider's `PORT` environment
+variable and requires a reachable MongoDB instance.
 
 > **Port note:** The Vite dev proxy and server both default to `5009`. Changing `PORT` in `server/.env` requires updating `vite.config.js` proxy targets to match.
 

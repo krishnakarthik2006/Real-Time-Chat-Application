@@ -2,10 +2,14 @@
   "name": "chat-server",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "main": "src/index.js",
   "scripts": {
     "dev": "nodemon src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "test": "node --test tests/app.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

@@ -1,14 +1,7 @@
 import { useState } from "react";
 import { GoogleLogin } from "@react-oauth/google";
-import { Eye, EyeOff, CheckCircle, XCircle } from "lucide-react";
+import { CheckCircle, Eye, EyeOff, MessageCircle, XCircle } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
-
-const FEATURES = [
-  { icon: "⚡", title: "Real-time messaging",  desc: "Messages delivered instantly with live typing indicators." },
-  { icon: "🔒", title: "Secure by default",    desc: "JWT-authenticated sessions and encrypted transport." },
-  { icon: "👥", title: "Group chats",           desc: "Create groups, manage members, and assign roles." },
-  { icon: "📎", title: "File sharing",           desc: "Send images, documents, and more in any conversation." },
-];
 
 /* ── Password strength indicator ────────────────────────────── */
 function passwordStrength(pw) {
@@ -151,39 +144,16 @@ export default function AuthScreen() {
   const strength = mode === "register" ? passwordStrength(form.password) : null;
 
   return (
-    <main className="auth-shell">
-      {/* ── Left hero ── */}
-      <section className="hero-panel">
-        <div className="hero-panel__top">
-          <div className="hero-brand">
-            <div className="brand-mark">💬</div>
-            <div>
-              <p className="eyebrow" style={{ color: "rgba(255,255,255,.6)" }}>Secure messaging</p>
-              <h2>Real-Time Chat</h2>
-            </div>
-          </div>
-          <h1>Connect with your people — instantly.</h1>
-          <p className="hero-copy">
-            A fast, polished messaging experience with direct chats, groups,
-            live presence, read receipts, file sharing, and more.
-          </p>
-        </div>
-        <div className="feature-grid">
-          {FEATURES.map((f) => (
-            <article key={f.title}>
-              <div style={{ fontSize: "1.4rem", marginBottom: 8 }}>{f.icon}</div>
-              <h3>{f.title}</h3>
-              <p>{f.desc}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Right auth panel ── */}
+    <main className={`auth-shell auth-shell--${mode}`}>
       <section className="auth-panel">
+        <div className="auth-brand">
+          <span className="auth-brand__icon"><MessageCircle size={19} strokeWidth={2.2} /></span>
+          <span>Chat</span>
+        </div>
+
         <div className="auth-header">
-          <p className="eyebrow">{mode === "login" ? "Welcome back" : "Get started"}</p>
-          <h2>{mode === "login" ? "Sign in to continue" : "Create your account"}</h2>
+          <h1>{mode === "login" ? "Welcome back" : "Create your account"}</h1>
+          <p>{mode === "login" ? "Sign in to continue to your chats." : "A few details and you're ready to chat."}</p>
         </div>
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate>

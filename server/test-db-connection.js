@@ -6,7 +6,6 @@ const dbName = process.env.MONGODB_DB_NAME || "Real_Time_Chat_Application";
 
 async function testDatabaseConnection() {
   console.log("Testing MongoDB connection");
-  console.log(`URI: ${uri}`);
   console.log(`Database: ${dbName}`);
 
   try {

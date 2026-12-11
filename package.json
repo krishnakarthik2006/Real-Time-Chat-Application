@@ -1,6 +1,9 @@
 {
   "name": "real-time-chat-application",
   "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "workspaces": [
     "client",
     "server"

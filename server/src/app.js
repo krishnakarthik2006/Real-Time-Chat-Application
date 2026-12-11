@@ -7,6 +7,7 @@ const authRoutes = require("./routes/auth.routes");
 const userRoutes = require("./routes/user.routes");
 const chatRoutes = require("./routes/chat.routes");
 const uploadRoutes = require("./routes/upload.routes");
+const AppError = require("./utils/app-error");
 const { errorHandler } = require("./middleware/error.middleware");
 
 function createApp(ioRef) {
@@ -31,7 +32,7 @@ function createApp(ioRef) {
           return callback(null, true);
         }
 
-        return callback(new Error("CORS policy: origin not allowed"));
+        return callback(new AppError("CORS policy: origin not allowed.", 403));
       },
       credentials: true,
     }),
